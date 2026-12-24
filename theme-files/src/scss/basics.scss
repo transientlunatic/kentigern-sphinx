@@ -71,6 +71,29 @@ a.footnote-reference {
     font-size: 75%;
 }
 
+/* Search: the matched words, on the results page and on the page it links to */
+.highlighted {
+    padding: 0 0.125em;
+    color: var(--on-gold);
+    background-color: var(--gold);
+    border-radius: var(--radius-sm);
+}
+
+ul.search {
+    margin: 0;
+    padding: 0;
+
+    > li {
+        padding: var(--space-3) 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .context {
+        margin: var(--space-1) 0 0;
+        color: var(--ink-muted);
+    }
+}
+
 /* Page furniture */
 .content {
     padding: 0 3% 3%;
