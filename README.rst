@@ -73,6 +73,24 @@ stylesheet can use them and follow the light/dark toggle::
 Code blocks use a matching Pygments style. If your ``conf.py`` sets
 ``pygments_style``, that takes precedence; remove it to use the theme's own.
 
+Line length and margin notes
+----------------------------
+
+Prose stops at about 75 characters a line. On screens of 1400 px and up, the
+space beside it holds footnotes, figure captions and the ``sidebar`` directive.
+There is nothing to configure: write ordinary footnotes, and narrower screens
+show them as usual. A footnote cited in a table or a heading stays in the
+footnote list.
+
+To let a block use the full width of the page, give it a class::
+
+    .. container:: full-width
+
+       A wide interactive figure, for example.
+
+Refreshing the tokens
+---------------------
+
 To refresh the vendored tokens from a checkout of the design system::
 
     make tokens KENTIGERN=../kentigern
