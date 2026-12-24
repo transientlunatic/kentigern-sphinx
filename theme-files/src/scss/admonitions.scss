@@ -1,12 +1,36 @@
-// An admonition is a flat card whose title is a small filled chip. The colour
-// says how serious it is; the title always says so in words as well.
+// A box means stop: only warnings and dangers get one. Every other admonition is
+// ordinary text with a bold title that runs into its first line.
 .admonition,
 aside.topic,
 div.topic {
-    --kentigern-chip-bg: var(--surface);
-    --kentigern-chip-color: var(--ink);
-    --kentigern-chip-border: var(--border-strong);
+    margin: var(--space-4) 0;
 
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+.admonition > .admonition-title,
+.topic > .topic-title {
+    margin: 0;
+    font-weight: 700;
+}
+
+.admonition:is(.note, .tip, .hint, .important, .seealso, .todo, .admonition-todo) > .admonition-title {
+    float: left;
+    margin-right: var(--space-2);
+
+    &::after {
+        content: ".";
+    }
+
+    // Only a paragraph can share the title's line.
+    + :not(p) {
+        clear: left;
+    }
+}
+
+.admonition:is(.warning, .caution, .attention, .danger, .error) {
     padding: var(--space-4);
     margin: var(--space-5) 0;
     color: var(--ink);
@@ -14,47 +38,25 @@ div.topic {
     border: 1px solid var(--rule);
     border-radius: var(--radius-lg);
 
-    > :last-child {
-        margin-bottom: 0;
-    }
-
     // `link-visited` is too dark for a raised card in the dark theme.
     a:visited {
         color: var(--link);
     }
+
+    // The colour says how serious it is; the title always says so in words too.
+    > .admonition-title {
+        display: table;
+        margin: 0 0 var(--space-3);
+        padding: 0 var(--space-2);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--on-gold);
+        background-color: var(--gold);
+        border-radius: var(--radius-sm);
+    }
 }
 
-.admonition > .admonition-title,
-.topic > .topic-title {
-    display: table;
-    margin: 0 0 var(--space-3);
-    padding: 0 var(--space-2);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 700;
-    color: var(--kentigern-chip-color);
-    background-color: var(--kentigern-chip-bg);
-    border: 1px solid var(--kentigern-chip-border);
-    border-radius: var(--radius-sm);
-}
-
-@mixin chip($bg, $color) {
-    --kentigern-chip-bg: var(--#{$bg});
-    --kentigern-chip-color: var(--#{$color});
-    --kentigern-chip-border: var(--#{$bg});
-}
-
-.admonition {
-    &.note,
-    &.important { @include chip(primary, on-primary); }
-
-    &.tip,
-    &.hint { @include chip(green, on-green); }
-
-    &.warning,
-    &.caution,
-    &.attention { @include chip(gold, on-gold); }
-
-    &.danger,
-    &.error { @include chip(secondary, on-secondary); }
+.admonition:is(.danger, .error) > .admonition-title {
+    color: var(--on-secondary);
+    background-color: var(--secondary);
 }
