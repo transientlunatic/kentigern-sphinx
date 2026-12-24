@@ -5,7 +5,7 @@
       {%- block sidebarlogo %}
       {%- if logo %}<img src="{{ pathto('_static/' + logo, 1) }}">{%- endif %}
       {%- endblock %}
-      {% if theme_navbar_title -%}{{ theme_navbar_title|e }}{%- else -%}{{ project|e }}{%- endif -%}
+      <span class="navbar-brand-text">{% if theme_navbar_title -%}{{ theme_navbar_title|e }}{%- else -%}{{ project|e }}{%- endif -%}</span>
     </a>
     <!-- End navbar brand -->
     <!-- Contents button — opens global TOC offcanvas on mobile/tablet -->
@@ -41,7 +41,7 @@
 
 {# Add document navigation on a second nav below the main one #}
 {% if theme_navbar_sidebarrel %}
-<nav class="navbar navbar-expand-lg">
+<nav class="navbar navbar-expand kentigern-page-navbar">
   <div class="container-fluid">
   {% block sidebarrel %}
   {% include "relations.html" %}

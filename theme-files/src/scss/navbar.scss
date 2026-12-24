@@ -16,6 +16,13 @@
     line-height: 2rem;
 }
 
+// EB Garamond sits lower in its line box than Lato. Raise it so the project
+// name shares a baseline with the links and the search box beside it.
+.navbar-brand-text {
+    position: relative;
+    top: -3px;
+}
+
 .navbar-brand img {
     width: auto;
     height: 100%;
@@ -30,7 +37,18 @@
     font-weight: 400;
 }
 
-a.version-link {
+// As a flex item the icon can't stretch the line box and shift the text.
+.kentigern-page-navbar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+
+    .bi::before {
+        display: block;
+    }
+}
+
+.version-link {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
 }

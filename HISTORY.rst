@@ -13,6 +13,10 @@ Unreleased
   ``conf.py`` still overrides it, and now also sets the block's background.
 * Admonitions are flat cards with a labelled chip, legible in dark mode.
 * Fix API signatures and generic admonitions being unreadable in dark mode.
+* Fix the search page, which needed jQuery and so never returned results.
+* Fix the breadcrumb trail on nested pages: it printed ``{ parent }``, and a
+  second copy in the navigation row had empty links.
+* Align the navbar text on one baseline.
 * Add ``make tokens`` to refresh the vendored tokens.
 
 .. _Kentigern design tokens: https://github.com/transientlunatic/kentigern
