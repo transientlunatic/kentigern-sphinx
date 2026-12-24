@@ -11,7 +11,14 @@ Unreleased
 * Code blocks follow the light/dark toggle through a new Pygments style,
   ``kentigern.pygments_style.KentigernStyle``. Setting ``pygments_style`` in
   ``conf.py`` still overrides it, and now also sets the block's background.
-* Admonitions are flat cards with a labelled chip, legible in dark mode.
+* Prose stops at about 75 characters a line. Code and figures run a little
+  wider. Give a block the ``full-width`` class to opt out.
+* On screens of 1400 px and up, footnotes, figure captions and the ``sidebar``
+  directive sit in the margin. Narrower screens keep ordinary footnotes.
+* Tables have rules only at the head and foot. ``table-bordered`` and
+  ``table-striped`` no longer add a grid or stripes.
+* Only warnings and dangers are boxed, with a labelled chip. Other admonitions,
+  code blocks and API signatures lose their outlines.
 * Fix API signatures and generic admonitions being unreadable in dark mode.
 * Fix the search page, which needed jQuery and so never returned results.
 * Fix the breadcrumb trail on nested pages: it printed ``{ parent }``, and a

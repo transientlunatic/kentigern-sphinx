@@ -7,6 +7,9 @@ import * as bootstrap from 'bootstrap'
 // Code copy buttons
 import './code-copy'
 
+// Footnotes as margin notes
+import './sidenotes'
+
 // Initialise Bootstrap 5 ScrollSpy for the local TOC
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('#localtoc a').forEach(function (el) {

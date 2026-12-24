@@ -1,0 +1,133 @@
+// Line length, and the margin that it frees.
+//
+// Prose stops at about 75 characters. Code, figures and other blocks may run a
+// little wider, enough for 79 columns of code. On screens of 1400px and up, the
+// space to their right holds margin notes: footnotes (placed by
+// src/js/sidenotes.js), figure captions and the `sidebar` directive.
+//
+// To let one block use the full width, give it the `full-width` class.
+.content {
+    --measure: 32rem;
+    --measure-wide: 41rem;
+    --note-gap: 1rem;
+    --note-width: 12.5rem;
+    // Where the notes end, measured from the left edge of the text
+    --note-edge: calc(var(--measure-wide) + var(--note-gap) + var(--note-width));
+}
+
+.content section {
+    // :where() keeps this rule weaker than the ones for prose below.
+    > :not(:where(section, table, .full-width)) {
+        max-width: var(--measure-wide);
+    }
+
+    > h1:first-child {
+        max-width: none;
+    }
+
+    // These can be wider than the text, so they start below any note.
+    > table,
+    > .full-width {
+        clear: right;
+    }
+
+    p,
+    .admonition,
+    > .footnote-list {
+        max-width: var(--measure);
+    }
+
+    .full-width p {
+        max-width: none;
+    }
+}
+
+@mixin margin-note {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--ink-muted);
+}
+
+.sidenote {
+    display: none;
+}
+
+aside.sidebar,
+div.sidebar {
+    @include margin-note;
+    margin: var(--space-4) 0;
+
+    p {
+        margin-bottom: var(--space-1);
+    }
+
+    .sidebar-title {
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .sidebar-subtitle {
+        font-style: italic;
+    }
+}
+
+@media (min-width: 1400px) {
+    .sidenote {
+        @include margin-note;
+        display: block;
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        // --note-shift is how far the paragraph's right edge is from the usual one
+        margin: 0.2rem calc(var(--measure) - var(--note-edge) + var(--note-shift, 0px)) var(--space-4) 0;
+
+        p {
+            margin-bottom: var(--space-1);
+        }
+
+        .sidenote-number {
+            margin-right: 0.35em;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .sidenote-number + p {
+            display: inline;
+        }
+    }
+
+    // The same text is in the margin.
+    .in-margin {
+        display: none;
+    }
+
+    .content section > :is(aside, div).sidebar {
+        float: right;
+        clear: right;
+        width: var(--note-width);
+        margin: 0.2rem calc(100% - var(--note-edge)) var(--space-4) 0;
+    }
+
+    .content section > figure.align-default {
+        display: grid;
+        grid-template-columns: var(--measure-wide) var(--note-width);
+        column-gap: var(--note-gap);
+        clear: right;
+        max-width: none;
+
+        > :not(figcaption) {
+            grid-column: 1;
+            justify-self: start;
+        }
+
+        > figcaption {
+            @include margin-note;
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
+        }
+    }
+}
