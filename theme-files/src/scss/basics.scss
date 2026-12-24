@@ -22,10 +22,6 @@ body {
     position: relative;
 }
 
-ul li {
-    list-style: none;
-}
-
 /* Headings. Sizes are the site-display, site-h2 and site-h3 styles; h4 to h6
    continue the scale. */
 h1, h2, h3, h4, h5, h6 {
@@ -82,6 +78,7 @@ a.footnote-reference {
 ul.search {
     margin: 0;
     padding: 0;
+    list-style: none;
 
     > li {
         padding: var(--space-3) 0;
@@ -105,7 +102,7 @@ ol {
 }
 
 .content ul ul {
-    margin-left: -1.5rem;
+    margin-left: -0.5rem;
 }
 
 .head {
