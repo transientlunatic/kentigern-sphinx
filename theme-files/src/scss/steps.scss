@@ -12,8 +12,9 @@
 
 // Optional caption rendered above the step list
 .kentigern-steps__caption {
-  font-size: 0.9rem;
-  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ink-muted);
   margin-bottom: 0.75rem;
 }
 
@@ -57,8 +58,8 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background-color: $kentigern-primary;
-    color: #fff;
+    background-color: var(--primary);
+    color: var(--on-primary);
     font-weight: 700;
     font-size: 0.95rem;
     line-height: 1;
@@ -70,8 +71,8 @@
 // Hidden for the last step via .kentigern-step:last-child.
 .kentigern-step__connector {
   flex: 1;
-  width: 2px;
-  background-color: rgba($kentigern-primary, 0.25);
+  width: 1px;
+  background-color: var(--border-strong);
   margin-top: 0.3rem;
   min-height: 1rem;
 
@@ -96,26 +97,10 @@
 
 // Step title
 .kentigern-step__title {
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin-bottom: 0.6rem;
-  color: $kentigern-primary;
-}
-
-// ---------------------------------------------------------------------------
-// Dark mode overrides
-// ---------------------------------------------------------------------------
-[data-bs-theme="dark"] {
-  .kentigern-step__marker::before {
-    background-color: $kentigern-dark-primary-color;
-    color: #1a1a2e;
-  }
-
-  .kentigern-step__connector {
-    background-color: rgba($kentigern-dark-primary-color, 0.25);
-  }
-
-  .kentigern-step__title {
-    color: $kentigern-dark-primary-color;
-  }
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5625rem;
+  line-height: 2rem;
+  margin-bottom: var(--space-2);
+  color: var(--ink);
 }

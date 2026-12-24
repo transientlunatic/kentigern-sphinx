@@ -29,6 +29,7 @@ output of `make css` and will be overwritten.
 ### Build commands
 
 ```bash
+make tokens       # refresh the vendored design tokens (KENTIGERN=../kentigern)
 make css          # run webpack and copy outputs to kentigern/static
 make demo         # build demo docs (runs css first)
 make demo_server  # build and serve demo on port 8000
@@ -163,10 +164,8 @@ files there. Variable overrides belong in `variables.scss` (imported first).
       `order-*` classes removed.
 - [x] Fix Bootstrap 4 navbar toggler attributes (`data-toggle`, `data-target`)
       → Bootstrap 5 (`data-bs-toggle`, `data-bs-target`). Mobile nav now works.
-- [ ] Audit dark-mode colour contrast (both light and dark themes) against
-      WCAG AA (4.5:1 for normal text, 3:1 for large text). Note: link colour
-      `#28a745` in `basics.scss` does not use the `$kentigern-primary` variable
-      — this inconsistency should be resolved as part of the contrast audit.
+- [x] Audit colour contrast in both themes against WCAG AA (4.5:1 for normal
+      text, 3:1 for large text). Done with the move to the design tokens.
 - [ ] Verify all interactive elements are keyboard accessible.
 
 ### Phase 4 — Responsive improvements
@@ -187,16 +186,23 @@ files there. Variable overrides belong in `variables.scss` (imported first).
 
 ---
 
-## Colour palette
+## Design tokens
 
-Defined in `theme-files/src/scss/variables.scss`:
+The look comes from the Kentigern design system
+(https://github.com/transientlunatic/kentigern); its brand book is
+`design-system/README.md` there. Do not type hex colours in this repository.
 
-| Variable | Value | Use |
-|---|---|---|
-| `$kentigern-primary` | `#26934F` (green) | Links, active nav items |
-| `$kentigern-secondary` | `#942C26` (red) | Emphasis, code block border |
-| `$kentigern-navbar` | same as primary | Navbar background |
-| Dark primary | `#BE81F0` (purple) | Dark-mode links |
+| File | What |
+|---|---|
+| `theme-files/src/scss/kentigern/tokens.css` | Vendored copy of `tokens/dist/tokens.css`. **Generated, do not edit.** |
+| `theme-files/src/scss/kentigern/_palette.scss` | The same colours as `$kn-light-*` / `$kn-dark-*`. **Generated, do not edit.** |
+| `theme-files/src/scss/variables.scss` | Maps the palette onto Bootstrap's Sass variables. |
+| `kentigern/pygments_style.py` | Code highlighting, using `var(--token)` so it follows the toggle. |
+
+- Refresh with `make tokens KENTIGERN=../kentigern`, then `make css`.
+- In component styles use `var(--primary)` etc.; compiled Sass colours do not
+  follow the light/dark toggle.
+- `darkmode.js` sets both `data-bs-theme` (Bootstrap) and `data-theme` (tokens).
 
 ---
 

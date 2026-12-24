@@ -1,26 +1,60 @@
+// An admonition is a flat card whose title is a small filled chip. The colour
+// says how serious it is; the title always says so in words as well.
+.admonition,
+aside.topic,
+div.topic {
+    --kentigern-chip-bg: var(--surface);
+    --kentigern-chip-color: var(--ink);
+    --kentigern-chip-border: var(--border-strong);
+
+    padding: var(--space-4);
+    margin: var(--space-5) 0;
+    color: var(--ink);
+    background-color: var(--surface-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+
+    // `link-visited` is too dark for a raised card in the dark theme.
+    a:visited {
+        color: var(--link);
+    }
+}
+
+.admonition > .admonition-title,
+.topic > .topic-title {
+    display: table;
+    margin: 0 0 var(--space-3);
+    padding: 0 var(--space-2);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 700;
+    color: var(--kentigern-chip-color);
+    background-color: var(--kentigern-chip-bg);
+    border: 1px solid var(--kentigern-chip-border);
+    border-radius: var(--radius-sm);
+}
+
+@mixin chip($bg, $color) {
+    --kentigern-chip-bg: var(--#{$bg});
+    --kentigern-chip-color: var(--#{$color});
+    --kentigern-chip-border: var(--#{$bg});
+}
+
 .admonition {
-    padding: 1.25rem;
-    margin-top: 1.25rem;
-    margin-bottom: 1.25rem;
-    color: var(--kentigern-callout-color, inherit);
-    background-color: var(--kentigern-callout-bg, var(--bs-gray-100));
-    border-left: 0.25rem solid var(--kentigern-callout-border, var(--bs-gray-300));
-}
+    &.note,
+    &.important { @include chip(primary, on-primary); }
 
-.note {
-  --kentigern-callout-color: var(--bs-info-text);
-  --kentigern-callout-bg: var(--bs-info-bg-subtle);
-  --kentigern-callout-border: var(--bs-info-border-subtle);
-}
+    &.tip,
+    &.hint { @include chip(green, on-green); }
 
-.warning {
-    color: #856404;
-    background-color: #fff3cd;
-    border-color: #ffeeba;
-}
+    &.warning,
+    &.caution,
+    &.attention { @include chip(gold, on-gold); }
 
-.danger {
-    color: #721c24;
-    background-color: #f8d7da;
-    border-color: #f5c6cb;
+    &.danger,
+    &.error { @include chip(secondary, on-secondary); }
 }

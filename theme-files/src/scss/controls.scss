@@ -1,0 +1,50 @@
+// Buttons, alerts, menus and focus.
+//
+// Bootstrap bakes button colours in when it compiles, so they are pointed at
+// the tokens here to make them follow the light/dark toggle.
+
+:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.form-control:focus,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--on-primary);
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-color: var(--on-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--primary) 88%, var(--ink));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-color: var(--on-primary);
+    --bs-btn-active-bg: var(--bs-btn-hover-bg);
+    --bs-btn-active-border-color: var(--bs-btn-hover-bg);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary);
+    --bs-btn-border-color: var(--border-strong);
+    --bs-btn-hover-color: var(--on-primary);
+    --bs-btn-hover-bg: var(--primary);
+    --bs-btn-hover-border-color: var(--primary);
+    --bs-btn-active-color: var(--on-primary);
+    --bs-btn-active-bg: var(--primary);
+    --bs-btn-active-border-color: var(--primary);
+}
+
+.alert {
+    --bs-alert-color: var(--ink);
+    --bs-alert-bg: var(--surface-raised);
+    --bs-alert-border-color: var(--border-strong);
+    --bs-alert-link-color: var(--link);
+}
+
+// A floating menu is one of the two things allowed a shadow.
+.dropdown-menu {
+    box-shadow: var(--shadow-tooltip);
+}
