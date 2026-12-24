@@ -24,6 +24,7 @@ Unreleased
 * Fix the breadcrumb trail on nested pages: it printed ``{ parent }``, and a
   second copy in the navigation row had empty links.
 * Align the navbar text on one baseline.
+* Show the bullets on bulleted lists in the page.
 * Add ``make tokens`` to refresh the vendored tokens.
 
 .. _Kentigern design tokens: https://github.com/transientlunatic/kentigern
