@@ -1,7 +1,7 @@
 # Makefile: For Python3 development.
 # Because fabric doesn't work in Py3 :(
 
-.PHONY: clean demo demo_server wheel
+.PHONY: clean demo demo_server wheel css tokens
 
 clean:
 	rm -rf "dist" \
@@ -37,3 +37,10 @@ css:
 	cp theme-files/dist/kentigern.js.LICENSE.txt kentigern/static/kentigern.js.LICENSE.txt
 	cp theme-files/dist/*.woff theme-files/dist/*.woff2 kentigern/static/ 2>/dev/null || true
 	cp theme-files/darkmode.js kentigern/static/darkmode.js
+
+# Refresh the vendored design tokens from a checkout of the kentigern repository
+#
+# make tokens KENTIGERN=../kentigern
+KENTIGERN ?= ../kentigern
+tokens:
+	python3 scripts/sync_tokens.py $(KENTIGERN)

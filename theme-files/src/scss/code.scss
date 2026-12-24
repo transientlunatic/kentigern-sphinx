@@ -1,82 +1,145 @@
+// Token colours, and the block's own background and text colour, come from the
+// Pygments style (kentigern/pygments_style.py, or whatever conf.py sets).
+
+code,
+kbd,
+pre,
+samp {
+    font-variant-ligatures: none;
+}
+
+code.literal {
+    padding: 0 0.25em;
+    background-color: var(--surface-raised);
+    border-radius: var(--radius-sm);
+}
+
+a > code.literal {
+    color: inherit;
+}
+
+:is(h1, h2, h3, h4, h5, h6) code {
+    font-style: normal;
+    font-size: 0.8em;
+}
+
+pre {
+    margin: 0;
+    padding: var(--space-4);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+}
+
 .highlight {
     position: relative;
-    padding: 0;
-    border: var(--bs-border-width) solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius-sm);
+    margin: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
     overflow: hidden;
 
-    // Dracula dark background — overrides the generic `pre` rule in basics.scss
-    pre {
-        background: #282a36;
-        color: #f8f8f2;
-        border: none;
-        margin-bottom: 0;
-        padding: 1rem;
+    .hll {
+        display: block;
+        margin: 0 calc(-1 * var(--space-4));
+        padding: 0 var(--space-4);
+    }
+
+    .linenos {
+        margin-right: var(--space-2);
+        user-select: none;
     }
 
     .copy-button {
         position: absolute;
-        top: 0.4rem;
-        right: 0.4rem;
-        padding: 0.15rem 0.5rem;
-        font-size: 0.7rem;
-        line-height: 1.5;
-        font-family: var(--bs-font-sans-serif);
-        border: 1px solid rgba(248, 248, 242, 0.2);
-        border-radius: var(--bs-border-radius-sm);
-        background: rgba(40, 42, 54, 0.85);
-        color: rgba(248, 248, 242, 0.6);
+        top: var(--space-2);
+        right: var(--space-2);
+        padding: 0 var(--space-2);
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+        font-weight: 400;
+        color: var(--ink-muted);
+        background-color: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
         cursor: pointer;
         opacity: 0;
-        transition: opacity 0.15s, color 0.15s, border-color 0.15s;
 
         &:hover {
-            border-color: rgba(248, 248, 242, 0.45);
-            color: rgba(248, 248, 242, 0.9);
+            color: var(--ink);
         }
 
         &.copied {
-            color: #50fa7b;
-            border-color: rgba(80, 250, 123, 0.5);
+            color: var(--primary);
+            border-color: var(--primary);
             opacity: 1;
         }
     }
 
-    &:hover .copy-button {
+    &:hover .copy-button,
+    .copy-button:focus-visible {
         opacity: 1;
     }
 }
 
-dl {
-    margin-left: 2rem;
-}
-dl.field-list {
-    border-left: 2px solid #28a745;
-}
-
-dd {
-    margin-top: 0.5rem;
+// Sphinx wraps each block in div.highlight-<language>
+div[class*="highlight-"],
+div.literal-block-wrapper {
+    margin: var(--space-4) 0;
 }
 
-dd > * {
-    margin-left: 2rem;
+// docutils also gives the captioned wrapper Bootstrap's `container` class
+div.literal-block-wrapper {
+    max-width: none;
+    padding: 0;
 }
 
-// Specific code components
-
-.function, .class {
-    padding: 0.5rem;
-    background-color: var(--bs-light);
+div.literal-block-wrapper div[class*="highlight-"] {
+    margin: 0;
 }
 
 div.code-block-caption {
-    font-size: small;
-    background-color: black;
-    color: white;
-    padding: 0.3rem 1rem;
-    font-style: italic;
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--ink-muted);
 }
 
-.highlight .go {
-    color: white;
+// API documentation
+dl {
+    margin-bottom: var(--space-4);
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: var(--space-2) 0 var(--space-4) var(--space-5);
+}
+
+dt.sig {
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 400;
+    background-color: var(--surface-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+
+    em {
+        font-style: normal;
+    }
+
+    .sig-name {
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    .sig-param {
+        color: var(--ink-muted);
+    }
+
+    .property {
+        color: var(--ink-muted);
+    }
 }

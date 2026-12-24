@@ -17,11 +17,12 @@
   }
 
   const setTheme = function (theme) {
-    if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.setAttribute('data-bs-theme', 'dark')
-    } else {
-      document.documentElement.setAttribute('data-bs-theme', theme)
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
     }
+    // data-bs-theme drives Bootstrap; data-theme drives the Kentigern tokens.
+    document.documentElement.setAttribute('data-bs-theme', theme)
+    document.documentElement.setAttribute('data-theme', theme)
   }
 
   setTheme(getPreferredTheme())

@@ -1,140 +1,120 @@
+// The two tables of contents. Both mark "you are here" the same way: teal,
+// at a heavier weight.
+@mixin toc-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+}
+
+@mixin toc-link {
+    color: var(--ink-muted);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--ink);
+    }
+}
+
+@mixin toc-current {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.toctitle,
+#globaltoc-wrapper .caption {
+    @include toc-text;
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+    color: var(--ink);
+}
+
 #globaltoc-wrapper {
+    @include toc-text;
+
     ul {
-        padding-bottom: 0.5rem;
-        line-height: 1.75rem;
+        margin: 0;
+        padding: 0 0 var(--space-2);
     }
 
-    /* Only reset the outermost list's indent here, via the direct-child
-       combinator. An ID selector outranks the ".toctree-l1 ul" class
-       selector below on specificity alone, so if this reset matched
-       nested <ul>s too it would always win and silently cancel their
-       stepped indentation regardless of source order. */
-    > ul {
-        margin-left: 0;
-        padding-left: 0;
+    ul ul {
+        padding: 0 0 0 var(--space-3);
+    }
+
+    li {
+        list-style: none;
+    }
+
+    li > a {
+        @include toc-link;
+        display: block;
+        padding: var(--space-1) 0;
+    }
+
+    li.current > a.current {
+        @include toc-current;
     }
 
     .caption {
-        margin-top: 1.25rem;
-        margin-bottom: 0;
+        margin-top: var(--space-5);
 
         &:first-child {
             margin-top: 0;
         }
-
-        span.caption-text {
-            font-weight: bold;
-        }
-    }
-
-    /* A little vertical breathing room per entry, at every nesting
-       level, so titles don't run together in large projects with many
-       pages. */
-    li {
-        padding-top: 0.15rem;
-        padding-bottom: 0.15rem;
-    }
-
-    /* Highlight the page the reader is currently on, mirroring the
-       local TOC's ".nav-link.active" treatment below so both sidebars
-       share the same "you are here" language. Scoped to any nesting
-       depth, since Sphinx marks the current page's <li> as "current"
-       regardless of its toctree-lN level. Weight/border carry the
-       emphasis rather than a colour change on the text itself, since
-       $kentigern-primary only measures ~3.9:1 against a white
-       background (WCAG AA needs 4.5:1 for normal text; border/UI
-       accents only need 3:1, so it's fine there). */
-    li.current > a.current {
-        font-weight: 600;
-        border-left: 0.2rem solid $kentigern-primary;
-        margin-left: -0.2rem;
-        padding-left: 0.3rem;
     }
 }
-.toctitle {
-    font-weight: bold;
-    margin-bottom: 0;
-}
 
-/* Global TOC entries. Each nested <ul> gets its own step of indentation
-   (rather than the previous negative-margin approach, which collapsed
-   the indent that distinguishes nesting depth). */
-.toctree-l1 {
-    list-style: none;
-    padding-left: 0;
+// The page contents: the right-hand sidebar, and its copy in the mobile drawer
+#localtoc,
+.offcanvas-body > ul {
+    @include toc-text;
+    margin: 0 0 0 var(--space-4);
+    padding: 0;
 
-    a{
-        text-decoration: none;
-        color: $kentigern-menu-color;
-    }
-
-    a:hover{
-        color: $kentigern-emphasis-color;
-    }
-
-    ul{
+    ul {
+        margin: 0;
+        padding: 0;
         list-style: none;
-        padding-left: 0.9rem;
-        margin-left: 0;
-        font-size: 80%;
+    }
+
+    ul ul {
+        padding-left: var(--space-3);
+    }
+
+    a {
+        @include toc-link;
+        display: block;
+        padding: 2px 0;
+    }
+
+    .nav-link.active {
+        @include toc-current;
+    }
+
+    code {
+        padding: 0;
+        color: inherit;
+        background: none;
     }
 }
 
-[data-bs-theme="dark"] {
-    #globaltoc-wrapper li.current > a.current {
-        border-left-color: $kentigern-dark-primary-color;
-    }
+.navbar .nav-link.active {
+    color: var(--primary);
 }
 
-#localtoc {
-    margin-left: 1rem;
-}
-
-#localtoc ul {
-    list-style: none;
-    padding-left: 0;
-
-    a{
-        text-decoration: none;
-        color: $kentigern-menu-color;
-    }
-
-    a:hover{
-        color: $kentigern-emphasis-color;
-    }
-
-    ul{
-        list-style: none;
-        margin-left: 0.5rem;
-        font-size: 80%;
+@media (min-width: 1200px) {
+    .toc-left #globaltoc-wrapper {
+        position: sticky;
+        top: 4rem;
+        height: calc(100vh - 5rem);
+        overflow-y: auto;
     }
 }
-
 
 @media (min-width: 992px) {
-#localtoc-wrapper {
-    height: calc(100vh - 10rem);
-    position: sticky;
-    top: 4rem;
-    overflow-y: auto;
-}
-}
-
-/* Local TOC */
-
-#localtoc .nav-link {
-    padding: 0.1rem;
-}
-
-.nav-link.active {
-    font-weight: bold;
-    border-left: 0.2rem solid $kentigern-primary;
-    margin-left: -0.2rem;
-    padding-left: 0.3rem;
-}
-
-[data-bs-theme="dark"] {
-    .nav-link.active {
-        border-left-color: $kentigern-dark-primary-color;
+    #localtoc-wrapper {
+        position: sticky;
+        top: 4rem;
+        height: calc(100vh - 10rem);
+        overflow-y: auto;
     }
 }

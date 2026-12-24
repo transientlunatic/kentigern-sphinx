@@ -1,20 +1,20 @@
-/* Skip navigation link — visually hidden until focused */
+/* Skip navigation link: visually hidden until focused */
 .skip-nav {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     top: -100%;
     z-index: 9999;
-    padding: 0.5rem 1.5rem;
-    background: var(--bs-body-bg, #fff);
-    color: var(--bs-body-color, #000);
-    border: 2px solid currentColor;
-    border-radius: 0 0 0.5rem 0.5rem;
-    font-weight: bold;
-    text-decoration: none;
+    padding: var(--space-2) var(--space-5);
+    color: var(--ink);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-weight: 700;
     white-space: nowrap;
+
     &:focus {
-        top: 0;
+        top: var(--space-2);
     }
 }
 
@@ -22,308 +22,224 @@ body {
     position: relative;
 }
 
-/*
-* Globals
-*/
-a {
-    color: #28a745;
-}
-
 ul li {
     list-style: none;
 }
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+/* Headings. Sizes are the site-display, site-h2 and site-h3 styles; h4 to h6
+   continue the scale. */
+h1, h2, h3, h4, h5, h6 {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
 }
 
-
-/* Basic Alignments */
-
-.align-default{
-    text-align: left;
+h1 {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--rule);
+    line-height: calc(52 / 48);
 }
 
-/*
- * Styles
- */
-
-.navbar-inverse .brand {
-  color: #FFF;
+h2 {
+    margin-top: var(--space-7);
+    line-height: calc(40 / 33);
 }
 
-/*
- * Reset navbar styles from overrides in:
- * https://bitbucket.org/birkenfeld/sphinx/commits/78d8ebf76b630ab4073a7328af9d91e8123b8d96
- */
-.navbar .container {
-  padding-top: 0;
-}
+h3 { line-height: calc(32 / 25); }
+h4 { line-height: calc(28 / 21); }
 
-/*
- * Reset the logo image dimensions. Sites like RTD can override with bad
- * results on mobile (mega-huge logo...)
- *
- * https://github.com/ryan-roemer/sphinx-bootstrap-theme/issues/142
- */
-.navbar-brand img {
-  width: auto;
-  height: 100%;
-}
-
-.page-top {
-  top: 0px;
-}
-
-
-.navbar-inner {
-  padding-left:  12px !important;
-  padding-right: 12px !important;
-}
-
-table {
-  border: 0;
-}
-
-.highlighttable .code pre {
-    font-size: 12px;
-}
-
-.highlighttable .linenos pre {
-    word-break: normal;
-    font-size: 12px;
-}
-
-div.highlight {
-  background: none;
+/* Links */
+.content a:not(.btn, .nav-link, .headerlink):visited {
+    color: var(--link-visited);
 }
 
 a.headerlink {
-  margin-left: 0.25em;
+    margin-left: 0.25em;
+    color: var(--ink-muted);
+    opacity: 0;
+
+    :is(h1, h2, h3, h4, h5, h6, dt, figcaption, caption, .code-block-caption):hover > &,
+    :is(figcaption, caption) .caption-text:hover + &,
+    &:focus-visible {
+        opacity: 1;
+    }
 }
 
 a.footnote-reference {
-  vertical-align: super;
-  font-size: 75%;
+    vertical-align: super;
+    font-size: 75%;
 }
 
-table.footnote td.label {
-  color: inherit;
-  font-size: 100%;
-  display: block;
-  line-height: normal;
-  background: inherit;
-}
-
-table.footnote {
-  width: auto;
-  margin-bottom: 0px;
-}
-
-table.field-list {
-  width: auto;
-}
-
-.footer {
-  width: 100%;
-  border-top: 1px solid #ccc;
-  padding-top: 10px;
-}
-
-.bs-sidenav form, .bs-sidenav #sourcelink {
-  padding: 5px 20px;
-}
-
-
-
-a.headerlink { display: none;}
-h1:hover > a.headerlink {display: inline;}
-dl.method>dd { padding-left: 2rem;
-margin-bottom: 3rem; }
-
-ul.dropdown-menu li { padding: .5rem;
-list-style: none;
-}
-ul.dropdown-menu li * { color: black;
-}
-ul.dropdown-menu li:hover { background: #f7f5fa;
-}
-ul.dropdown-menu li a:hover{ text-decoration: none;
-}
-.content ul, ol { margin-left:   .5rem; }
-.content ul  ul { margin-left: -1.5rem; }
-ul.dropdown-menu ul { margin-left: 0; }
-pre { margin-bottom: 3rem;
-border-left: 3px #E24A33 solid;
-padding: 1rem;
-background: #EEEEEE;
-}
-.highlight { margin-left: 0; }
-
-
-.section-nav {
-position: fixed;
-margin-left: -50px;
-border-left: 1px solid #eee;
-}
-
+/* Page furniture */
 .content {
-    padding: 3%;
-    padding-top: 0;
+    padding: 0 3% 3%;
 }
 
-
-
-a.dropdown-item {
-    color: black;
+.content ul,
+ol {
+    margin-left: 0.5rem;
 }
 
-
-
-/* Navigation */
-
-.section-nav  li {
-    display: block;
+.content ul ul {
+    margin-left: -1.5rem;
 }
 
 .head {
-    margin-top: 2rem;
+    margin-top: var(--space-6);
 }
-.navbar {
-    font-weight: 500;
+
+.footer {
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+.toctree-wrapper > .caption {
+    display: none;
+}
+
+.bi {
+    color: var(--ink-muted);
+}
+
+:is(.btn, .dropdown-item, .alert) .bi {
+    color: inherit;
 }
 
 /* Tables */
-
 table.docutils {
-    margin-left: 2rem;
-    margin-bottom: 10px;
-}
+    margin: var(--space-5) 0;
+    font-variant-numeric: tabular-nums;
 
-table.docutils * {
-    border: none;
-}
+    > caption {
+        caption-side: top;
+    }
 
-table.docutils tr {
-    border-bottom: 1px #CCCCCC solid;
-}
+    > :not(caption) > * > * {
+        padding: var(--space-2) var(--space-3);
+        color: var(--ink);
+        background-color: transparent;
+        border: 0;
+        vertical-align: top;
+    }
 
-table.docutils td {
-    padding: 10px;
-}
+    > tbody > tr {
+        border-bottom: 1px solid var(--rule);
+    }
 
+    > thead {
+        border-bottom: 1px solid var(--border-strong);
 
-p {
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
+        th {
+            font-weight: 400;
+            color: var(--ink-muted);
+        }
+    }
+
+    &.table-bordered,
+    &.table-bordered > :not(caption) > * > * {
+        border: 1px solid var(--border-strong);
+    }
+
+    &.table-striped > tbody > tr:nth-of-type(odd) > *,
+    &.table-hover > tbody > tr:hover > * {
+        background-color: var(--surface-raised);
+        box-shadow: none;
+    }
+
+    p {
+        margin: 0;
+    }
 }
 
 td code {
     word-break: keep-all;
 }
 
-
-.toctree-wrapper > .caption{
-    display: none;
-}
-
-
-h1 {
-    border-bottom: 1px solid #EEE;
-    padding-bottom: 2rem;
-}
-
+/* Figures: published plots usually have a white ground, so each sits on a
+   light `panel` tile that looks intentional in the dark theme too. */
+figure,
 .figure {
-    max-width: calc(100vw - 2rem) !important;
-    margin: 2rem;
-}
+    max-width: 100%;
+    margin: var(--space-5) 0;
 
-@media (max-width: 1199px) {
-    div.figure {
-	padding-left: 10%;
-	padding-right: 10%;
-    }
-}
-@media (min-width: 1200px) {
-    div.figure {
-	float: right;
-	clear: right;
-	margin-right: -30%;
-	position: relative;
-	padding: 1%;
+    > img,
+    > a > img {
+        max-width: 100%;
+        height: auto;
+        padding: var(--space-2);
+        background-color: var(--panel);
+        border-radius: var(--radius-lg);
     }
 }
 
+figcaption,
+.figure > .caption,
+.figure > .legend,
+table > caption {
+    padding: 0;
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 400;
+    color: var(--ink-muted);
 
-.figure>.caption, .figure>.legend {
-    color: #444;
-}
-
-
-/* Table of contents */
-
-@media (min-width: 1200px) {
-    #dLabelGlobalToc {
-	display: none;
-    }
-    #globaltoc-wrapper {
-	overflow-y: auto;
-	position:   sticky;
-	top: 4rem;
-	height:     calc(100vh - 5rem);
+    .caption-number {
+        font-weight: 700;
+        color: var(--ink);
     }
 }
-
-/* Local TOC */
-
-#localtoc .nav-link {
-    padding: 0.1rem;
-}
-
-
 
 /* Margin notes */
+aside.sidebar,
+div.sidebar {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    color: var(--ink-muted);
 
-aside.sidebar p, div.sidebar {
-    color: #555555;
-    font-size: 80%;
-}
+    p {
+        margin-bottom: var(--space-1);
+    }
 
-aside.sidebar p, div.sidebar p {
-    margin-bottom: 0.3rem;
-}
+    .sidebar-title {
+        font-weight: 700;
+        color: var(--ink);
+    }
 
-p.sidebar-title {
-    font-weight: bold;
-    font-size: 105%;
-}
-p.sidebar-subtitle {
-    font-style: italic;
+    .sidebar-subtitle {
+        font-style: italic;
+    }
 }
 
 @media (max-width: 1199px) {
-    aside.sidebar, div.sidebar {
-	padding-left: 10%;
-	padding-right: 10%;
+    aside.sidebar,
+    div.sidebar {
+        padding-left: 10%;
+        padding-right: 10%;
     }
 }
+
 @media (min-width: 1200px) {
-    aside.sidebar, div.sidebar {
-	float: right;
-	clear: right;
-	margin-right: -30%;
-	position: relative;
-	width: 30%;
-	padding: 1%;
+    aside.sidebar,
+    div.sidebar {
+        float: right;
+        clear: right;
+        position: relative;
+        width: 30%;
+        margin-right: -30%;
+        padding: 1%;
     }
-}
 
-
-/* Version number */
-a.version-link {
-    font-family: monospace;
-}
-a.version-link.nav-link {
-    color: white !important;
+    div.figure {
+        float: right;
+        clear: right;
+        position: relative;
+        margin-right: -30%;
+        padding: 1%;
+    }
 }

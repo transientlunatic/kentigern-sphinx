@@ -1,28 +1,97 @@
+// Bootstrap variable overrides, taken from the Kentigern design tokens.
+//
+// Colours come from ./kentigern/_palette.scss, which is generated: run
+// `make tokens` rather than typing a hex here. In component styles use the CSS
+// custom properties instead (var(--primary), var(--ink-muted), ...), because
+// they follow the light/dark toggle and compiled Sass colours do not.
+@import "./kentigern/palette";
+
 $bootstrap-icons-font-dir: "~bootstrap-icons/font/fonts";
-$kentigern-primary: #26934F;
-$kentigern-primary-rgb: 38, 147, 79;
-$kentigern-secondary: #942C26;
 
-$bs-link-color-rgb: $kentigern-primary-rgb;
+// Colours
+$primary:   $kn-light-primary;
+$secondary: $kn-light-secondary;
+$success:   $kn-light-green;
+$info:      $kn-light-ocean;
+$warning:   $kn-light-gold;
+$danger:    $kn-light-secondary;
 
-$kentigern-navbar: $kentigern-primary;
-$kentigern-emphasis-color: $kentigern-secondary;
-// Bootstrap's own theme-aware muted-text token, rather than a fixed hex
-// value: the old #495057 measured ~1.9:1 contrast against the dark-mode
-// body background (WCAG AA needs 4.5:1), making sidebar entries nearly
-// unreadable in dark mode. --bs-secondary-color tracks light/dark
-// automatically and keeps a very similar look in light mode.
-$kentigern-menu-color: var(--bs-secondary-color);
+$body-bg:                  $kn-light-surface;
+$body-bg-dark:             $kn-dark-surface;
+$body-color:               $kn-light-ink;
+$body-color-dark:          $kn-dark-ink;
+$body-emphasis-color:      $kn-light-ink;
+$body-emphasis-color-dark: $kn-dark-ink;
+$body-secondary-color:      $kn-light-ink-muted;
+$body-secondary-color-dark: $kn-dark-ink-muted;
+$body-tertiary-color:      $kn-light-ink-subtle;
+$body-tertiary-color-dark: $kn-dark-ink-subtle;
+$body-secondary-bg:        $kn-light-surface-raised;
+$body-secondary-bg-dark:   $kn-dark-surface-raised;
+$body-tertiary-bg:         $kn-light-surface-raised;
+$body-tertiary-bg-dark:    $kn-dark-surface-raised;
+$border-color:             $kn-light-rule;
+$border-color-dark:        $kn-dark-rule;
 
-$font-family-sans-serif: "nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-$font-family-monospace:  "Source Code Pro",     SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+$link-color:            $kn-light-link;
+$link-color-dark:       $kn-dark-link;
+$link-hover-color:      $kn-light-link;
+$link-hover-color-dark: $kn-dark-link;
+$link-decoration:       none;
+$link-hover-decoration: underline;
 
+$code-color:      $kn-light-secondary;
+$code-color-dark: $kn-dark-secondary;
 
-$kentigern-light-link-color: #2a7ae2;
-$kentigern-light-visited-color: #205caa;
+// Type
+$font-family-sans-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace:  "Source Code Pro", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-$kentigern-dark-primary-color: #BE81F0;
-$kentigern-dark-primary-wash: #BE81F0AA;
+$font-weight-base:   300;
+$font-weight-bold:   700;
+$font-weight-bolder: 700; // the `bolder` keyword only reaches 400 from a 300 body
+$line-height-base:   1.5;
 
-$kentigern-dark-link-color: #BE81F0;
-$kentigern-dark-visited-color: #A06DC9;
+$headings-font-family: var(--font-serif);
+$headings-font-style:  italic;
+$headings-font-weight: 400;
+$h1-font-size: 3rem;       // site-display
+$h2-font-size: 2.0625rem;  // site-h2
+$h3-font-size: 1.5625rem;  // site-h3
+$h4-font-size: 1.3125rem;
+$h5-font-size: 1.125rem;
+$h6-font-size: 1rem;
+
+$paragraph-margin-bottom: 1rem;
+
+// Shape: small corners, flat surfaces, no decorative motion
+$border-radius:      4px;
+$border-radius-sm:   2px;
+$border-radius-lg:   8px;
+$border-radius-xl:   8px;
+$border-radius-xxl:  8px;
+$border-radius-pill: 999px;
+$enable-shadows:       false;
+$enable-gradients:     false;
+$enable-transitions:   false;
+$enable-smooth-scroll: false;
+
+// Controls
+$input-bg:                 var(--surface-raised);
+$input-border-color:       var(--border-strong);
+$input-focus-border-color: var(--focus);
+$input-placeholder-color:  var(--ink-muted);
+$input-font-weight:        400;
+$btn-font-weight:          400;
+
+$dropdown-bg:                 var(--surface-raised);
+$dropdown-border-color:       var(--border-strong);
+$dropdown-link-color:         var(--ink);
+$dropdown-link-hover-color:   var(--ink);
+$dropdown-link-hover-bg:      var(--surface);
+$dropdown-link-active-color:  var(--on-primary);
+$dropdown-link-active-bg:     var(--primary);
+$dropdown-header-color:       var(--ink-muted);
+
+$breadcrumb-active-color:  var(--ink-muted);
+$breadcrumb-divider-color: var(--ink-muted);

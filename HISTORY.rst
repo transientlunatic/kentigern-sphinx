@@ -2,6 +2,21 @@
  History
 =========
 
+Unreleased
+==========
+* Restyle the theme with the `Kentigern design tokens`_: Parchment and Loch
+  Teal in light mode, the blueprint navy in dark mode, EB Garamond italic
+  headings, Lato body text and Source Code Pro code. Replaces the green navbar
+  and Nunito.
+* Code blocks follow the light/dark toggle through a new Pygments style,
+  ``kentigern.pygments_style.KentigernStyle``. Setting ``pygments_style`` in
+  ``conf.py`` still overrides it, and now also sets the block's background.
+* Admonitions are flat cards with a labelled chip, legible in dark mode.
+* Fix API signatures and generic admonitions being unreadable in dark mode.
+* Add ``make tokens`` to refresh the vendored tokens.
+
+.. _Kentigern design tokens: https://github.com/transientlunatic/kentigern
+
 v0.5.0
 ======
 * Add steps directive and extension (``kentigern.ext.steps``).

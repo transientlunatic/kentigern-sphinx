@@ -57,6 +57,26 @@ Kentigern supports the following ``html_theme_options`` keys:
     Maximum depth to render in the global site TOC.  Defaults to ``-1``
     (unlimited).
 
+Styling
+=======
+
+Colours, type, spacing and corner radii come from the `Kentigern design
+system`_. The tokens are available as CSS custom properties, so a project's own
+stylesheet can use them and follow the light/dark toggle::
+
+    .my-callout {
+        color: var(--ink);
+        background: var(--surface-raised);
+        border: 1px solid var(--rule);
+    }
+
+Code blocks use a matching Pygments style. If your ``conf.py`` sets
+``pygments_style``, that takes precedence; remove it to use the theme's own.
+
+To refresh the vendored tokens from a checkout of the design system::
+
+    make tokens KENTIGERN=../kentigern
+
 Changelog
 =========
 
@@ -69,5 +89,6 @@ Kentigern is released under the `MIT licence`_.
 
 .. _Sphinx: https://www.sphinx-doc.org/
 .. _Bootstrap 5: https://getbootstrap.com/
+.. _Kentigern design system: https://github.com/transientlunatic/kentigern
 .. _PyPI: https://pypi.org/project/kentigern/
 .. _MIT licence: LICENSE.txt

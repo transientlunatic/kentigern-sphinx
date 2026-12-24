@@ -1,3 +1,36 @@
 .kentigern-navbar {
-    background-color: $kentigern-navbar;
+    --bs-navbar-color: var(--ink-muted);
+    --bs-navbar-hover-color: var(--ink);
+    --bs-navbar-active-color: var(--primary);
+    --bs-navbar-brand-color: var(--ink);
+    --bs-navbar-brand-hover-color: var(--ink);
+    --bs-navbar-toggler-border-color: var(--border-strong);
+    background-color: var(--surface-raised);
+    border-bottom: 1px solid var(--rule);
+}
+
+.navbar-brand {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5625rem;
+    line-height: 2rem;
+}
+
+.navbar-brand img {
+    width: auto;
+    height: 100%;
+}
+
+.navbar .container {
+    padding-top: 0;
+}
+
+.navbar .nav-link,
+.navbar .btn {
+    font-weight: 400;
+}
+
+a.version-link {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
 }
