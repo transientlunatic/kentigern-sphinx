@@ -105,6 +105,22 @@ ol {
     margin-left: -0.5rem;
 }
 
+/* One small, quiet dot at every level; the indent shows the depth. :where() lets
+   any class that sets its own list style win. */
+:where(.content ul) {
+    list-style-type: "·\2002";
+}
+
+.content ul > li {
+    line-height: 1.5rem; /* fixed, so the larger marker does not add space */
+
+    &::marker {
+        font-size: 1.25em;
+        font-weight: 700;
+        color: var(--ink-muted);
+    }
+}
+
 .head {
     margin-top: var(--space-6);
 }
